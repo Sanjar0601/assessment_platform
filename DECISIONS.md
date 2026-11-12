@@ -161,3 +161,35 @@ Format for new entries:
 - Chose: FastAPI route accepts `list[dict] | dict` as the request body; a single object is wrapped in a list before processing.
 - Why: Matches SPEC.md wording; pydantic v2 union types handle the disambiguation automatically.
 
+## Step 5: Student frontend
+
+## Frontend build approach: multi-stage Docker build
+- Unclear: SPEC.md does not specify how the frontend build output reaches nginx.
+- Chose: Use a multi-stage Dockerfile for the nginx service: stage 1 runs `npm install && npm run build` with node:22-alpine, stage 2 is nginx:alpine copying from stage 1.
+- Why: Removes the need for a separate frontend_dist volume; a single `docker compose build nginx` both builds the frontend and creates the nginx image.
+
+## cli.py passlib → bcrypt migration
+- Unclear: The seed CLI used passlib which crashes with bcrypt 5.x (`__about__` missing).
+- Chose: Replace `passlib.CryptContext` with direct `bcrypt.hashpw/gensalt` calls in cli.py, consistent with the DECISIONS.md Step 4 choice for staff auth.
+- Why: passlib 1.7.4 is not maintained and incompatible with bcrypt 5.x; direct bcrypt API is stable.
+
+## samples mount for Docker
+- Unclear: The seed CLI reads from SAMPLES_DIR but the samples directory was not mounted into the api container.
+- Chose: Added `./samples:/samples:ro` volume to the api service in docker-compose.yml.
+- Why: The CLI computes `Path(__file__).parent.parent.parent / "samples"` which resolves to `/samples` inside the container.
+
+## Playwright test runs in playwright Docker image
+- Unclear: SPEC.md says "One Playwright test passes" but doesn't say how to run it.
+- Chose: The Playwright test spec is in `frontend/e2e/` and can be run via the official `mcr.microsoft.com/playwright` image on the same Docker network.
+- Why: Playwright requires Chromium binaries that aren't installed in the build image; the official Playwright image includes them.
+
+## Guard big_insert detection uses onChange viewUpdate
+- Unclear: SPEC.md says detect `big_insert` via "over 40 chars inserted in one editor change without paste". The original plan used `onCreateEditor` to intercept dispatch, but this caused complex type issues.
+- Chose: Use CodeMirror's `onChange` callback which provides a `ViewUpdate` with `changes.iterChanges`; count inserted chars per change.
+- Why: Simpler API, correct TypeScript types, same functional result.
+
+## ESLint config added
+- Unclear: The original scaffold had a lint script but no `.eslintrc.cjs` configuration file.
+- Chose: Created `.eslintrc.cjs` with `@typescript-eslint/recommended`, `react-hooks/recommended`, and `react-refresh` plugins.
+- Why: `eslint src --ext ts,tsx` requires a config file; without it, ESLint exits with no rules applied.
+

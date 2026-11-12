@@ -431,27 +431,35 @@ async def start_session(
     if cg_result.scalar_one_or_none() is None:
         raise HTTPException(status_code=403, detail="Student not enrolled in this assessment")
 
-    # Check no active session exists
-    existing_result = await db.execute(
+    # Check if any session already exists for this (assessment, student, non-retake)
+    all_sessions_result = await db.execute(
         select(Session).where(
             and_(
                 Session.assessment_id == assessment_id,
                 Session.student_id == student.id,
-                Session.status == SessionStatus.active,
+                Session.is_retake == False,  # noqa: E712
             )
         )
     )
-    existing = existing_result.scalar_one_or_none()
+    existing = all_sessions_result.scalar_one_or_none()
     if existing is not None:
-        # Return existing session, update cookie
-        response = JSONResponse(content={"session_id": existing.id})
-        response.set_cookie(
-            key="session_token",
-            value=request.cookies.get("session_token", ""),
-            httponly=True,
-            samesite="lax",
-        )
-        return response
+        if existing.status == SessionStatus.active:
+            # Return existing active session
+            response = JSONResponse(content={"session_id": existing.id})
+            response.set_cookie(
+                key="session_token",
+                value=request.cookies.get("session_token", ""),
+                httponly=True,
+                samesite="lax",
+            )
+            return response
+        else:
+            # Finished/terminated/expired session already exists for this assessment
+            # Allow restart by raising 409 with clear message; student sees it
+            raise HTTPException(
+                status_code=400,
+                detail="You have already completed this assessment.",
+            )
 
     # Create session token
     raw_token = str(uuid.uuid4())

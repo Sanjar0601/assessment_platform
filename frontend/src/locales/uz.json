@@ -12,7 +12,9 @@
     "group": "Guruhni tanlang",
     "name": "Ismingizni tanlang",
     "submit": "Kirish",
-    "staff_login": "Xodim kirishi"
+    "staff_login": "Xodim kirishi",
+    "select_group_first": "Avval guruhni tanlang",
+    "logging_in": "Kirilmoqda..."
   },
   "assessment": {
     "available": "Mavjud testlar",
@@ -20,10 +22,64 @@
     "submit": "Yuborish",
     "run": "Ishga tushirish",
     "attempts_left": "Qolgan urinishlar: {{count}}",
-    "timer": "Qolgan vaqt: {{time}}"
+    "timer": "Qolgan vaqt: {{time}}",
+    "no_assessments": "Mavjud testlar yo'q.",
+    "kind_classwork": "Dars ishi",
+    "kind_quiz": "Test",
+    "kind_midterm": "Oraliq imtihon",
+    "opens": "Ochiladi: {{time}}",
+    "closes": "Yopiladi: {{time}}",
+    "timer_min": "Vaqt: {{min}} daqiqa",
+    "no_timer": "Vaqt chegarasi yo'q"
+  },
+  "prestart": {
+    "title": "Boshlashdan oldin",
+    "rule_fullscreen": "Test to'liq ekran rejimida o'tkaziladi.",
+    "rule_tabs": "Boshqa oynalarga o'tmang.",
+    "rule_paste": "Nusxa olish va joylashtirish o'chirilgan.",
+    "rule_rightclick": "O'ng tugma o'chirilgan.",
+    "rule_strikes": "Qoidabuzarliklar tugatishga olib kelishi mumkin.",
+    "enter_start": "To'liq ekranga kirish va boshlash",
+    "starting": "Boshlanmoqda..."
+  },
+  "session": {
+    "paused": "Test o'qituvchi tomonidan to'xtatildi",
+    "task_locked": "Vazifa bajarildi",
+    "feedback_title": "Natija",
+    "running": "Ishlamoqda...",
+    "submitting": "Yuklanmoqda...",
+    "autosaved": "Saqlandi",
+    "task_list": "Vazifalar",
+    "finish": "Tugatish",
+    "finish_confirm": "Haqiqatan ham testni tugatmoqchimisiz?"
+  },
+  "result": {
+    "title": "Test natijalari",
+    "task": "Vazifa",
+    "score": "Ball",
+    "attempts": "Urinishlar",
+    "final_score": "Yakuniy ball",
+    "retake_cap": "Ball 70 bilan cheklangan (qayta topshirish)",
+    "terminated_title": "Test tugatildi",
+    "terminated_desc": "Sizning sessiyangiz qoidabuzarliklar sababli tugatildi.",
+    "incidents": "Qoidabuzarliklar",
+    "incident_time": "Vaqt",
+    "incident_type": "Tur",
+    "back_to_list": "Testlar ro'yxatiga qaytish"
+  },
+  "overlay": {
+    "fullscreen_required": "Bu test to'liq ekran rejimini talab qiladi. Davom etish uchun bosing."
   },
   "error": {
     "browser": "Iltimos Chrome yoki Edge brauzeridan foydalaning.",
-    "fullscreen_required": "Bu test to'liq ekran rejimini talab qiladi. Davom etish uchun bosing."
+    "fullscreen_required": "Bu test to'liq ekran rejimini talab qiladi. Davom etish uchun bosing.",
+    "generic": "Xatolik yuz berdi. Iltimos qayta urinib ko'ring.",
+    "session_not_found": "Sessiya topilmadi.",
+    "login_required": "Iltimos avval tizimga kiring."
+  },
+  "language": {
+    "en": "English",
+    "uz": "O'zbekcha",
+    "ru": "Русский"
   }
 }

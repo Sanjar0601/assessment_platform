@@ -1,14 +1,24 @@
-import { useTranslation } from 'react-i18next'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import BrowserCheck from './pages/BrowserCheck'
+import Login from './pages/Login'
+import AssessmentList from './pages/AssessmentList'
+import PreStart from './pages/PreStart'
+import WorkingScreen from './pages/WorkingScreen'
+import ResultScreen from './pages/ResultScreen'
 
-function App() {
-  const { t } = useTranslation()
-
+export default function App() {
   return (
-    <div style={{ padding: '2rem', fontFamily: 'sans-serif' }}>
-      <h1>{t('app.title')}</h1>
-      <p>{t('app.loading')}</p>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigate to="/browser-check" replace />} />
+        <Route path="/browser-check" element={<BrowserCheck />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/assessments" element={<AssessmentList />} />
+        <Route path="/assessments/:id/pre-start" element={<PreStart />} />
+        <Route path="/sessions/:id" element={<WorkingScreen />} />
+        <Route path="/sessions/:id/result" element={<ResultScreen />} />
+        <Route path="*" element={<Navigate to="/browser-check" replace />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
-
-export default App

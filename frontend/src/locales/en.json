@@ -12,7 +12,9 @@
     "group": "Select group",
     "name": "Select your name",
     "submit": "Login",
-    "staff_login": "Staff login"
+    "staff_login": "Staff login",
+    "select_group_first": "Select a group first",
+    "logging_in": "Logging in..."
   },
   "assessment": {
     "available": "Available assessments",
@@ -20,10 +22,64 @@
     "submit": "Submit",
     "run": "Run",
     "attempts_left": "Attempts left: {{count}}",
-    "timer": "Time remaining: {{time}}"
+    "timer": "Time remaining: {{time}}",
+    "no_assessments": "No assessments available.",
+    "kind_classwork": "Classwork",
+    "kind_quiz": "Quiz",
+    "kind_midterm": "Midterm",
+    "opens": "Opens: {{time}}",
+    "closes": "Closes: {{time}}",
+    "timer_min": "Timer: {{min}} min",
+    "no_timer": "No time limit"
+  },
+  "prestart": {
+    "title": "Before you start",
+    "rule_fullscreen": "The assessment runs in fullscreen mode.",
+    "rule_tabs": "Do not switch tabs or windows.",
+    "rule_paste": "Copy and paste are disabled.",
+    "rule_rightclick": "Right-click is disabled.",
+    "rule_strikes": "Violations may result in termination.",
+    "enter_start": "Enter Fullscreen & Start",
+    "starting": "Starting..."
+  },
+  "session": {
+    "paused": "Assessment paused by teacher",
+    "task_locked": "Task completed",
+    "feedback_title": "Result",
+    "running": "Running...",
+    "submitting": "Submitting...",
+    "autosaved": "Saved",
+    "task_list": "Tasks",
+    "finish": "Finish",
+    "finish_confirm": "Are you sure you want to finish the assessment?"
+  },
+  "result": {
+    "title": "Assessment Results",
+    "task": "Task",
+    "score": "Score",
+    "attempts": "Attempts",
+    "final_score": "Final Score",
+    "retake_cap": "Score capped at 70 (retake)",
+    "terminated_title": "Assessment Terminated",
+    "terminated_desc": "Your session was terminated due to violations.",
+    "incidents": "Violations",
+    "incident_time": "Time",
+    "incident_type": "Type",
+    "back_to_list": "Back to assessments"
+  },
+  "overlay": {
+    "fullscreen_required": "This assessment requires fullscreen. Click to continue."
   },
   "error": {
     "browser": "Please use Chrome or Edge.",
-    "fullscreen_required": "This assessment requires fullscreen. Click to continue."
+    "fullscreen_required": "This assessment requires fullscreen. Click to continue.",
+    "generic": "An error occurred. Please try again.",
+    "session_not_found": "Session not found.",
+    "login_required": "Please log in first."
+  },
+  "language": {
+    "en": "English",
+    "uz": "O'zbekcha",
+    "ru": "Русский"
   }
 }

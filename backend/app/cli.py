@@ -15,16 +15,23 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
+import bcrypt
 import click
-from passlib.context import CryptContext
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.core.config import settings
 
 SAMPLES_DIR = Path(__file__).parent.parent.parent / "samples"
+# When running in Docker with backend mounted as /app, samples are at /app/../samples
+# but the repo root may differ; check both locations.
+_ALT_SAMPLES = Path(__file__).parent.parent / "samples"
+if not SAMPLES_DIR.exists() and _ALT_SAMPLES.exists():
+    SAMPLES_DIR = _ALT_SAMPLES
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+def _hash_password(password: str) -> str:
+    return bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
 
 
 def _make_engine() -> tuple:
@@ -55,7 +62,7 @@ async def _create_admin(email: str, password: str) -> None:
         admin = StaffUser(
             role="admin",
             email=email,
-            password_hash=pwd_context.hash(password),
+            password_hash=_hash_password(password),
             full_name="Admin",
         )
         session.add(admin)
@@ -105,7 +112,7 @@ async def _seed() -> None:
             teacher = StaffUser(
                 role="teacher",
                 email="seed@example.com",
-                password_hash=pwd_context.hash("seed1234"),
+                password_hash=_hash_password("seed1234"),
                 full_name="Seed Teacher",
             )
             session.add(teacher)

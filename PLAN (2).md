@@ -113,18 +113,18 @@ Done when, with tests for each line:
 
 ## Step 5: Student frontend
 
-- [ ] Browser check, login, assessment list, pre-start page with the rules and a Start button
+- [x] Browser check, login, assessment list, pre-start page with the rules and a Start button
       that enters fullscreen.
-- [ ] Working screen (section 11) with CodeMirror, Python highlighting, autosave.
-- [ ] Guard module: all event types in section 6, blur 1.5 s timing, paste/copy/cut and
+- [x] Working screen (section 11) with CodeMirror, Python highlighting, autosave.
+- [x] Guard module: all event types in section 6, blur 1.5 s timing, paste/copy/cut and
       right-click blocked, heartbeat every 5 s, overlay, paused screen.
-- [ ] Job polling, feedback panel, termination screen, results window.
-- [ ] i18next with en, uz, ru files and a switcher. All UI strings go through it.
+- [x] Job polling, feedback panel, termination screen, results window.
+- [x] i18next with en, uz, ru files and a switcher. All UI strings go through it.
 
 Done when:
-- [ ] `npm run build` and `npm run lint` pass with no errors.
-- [ ] Unit tests (vitest) for the guard module pass: event mapping and blur timing.
-- [ ] One Playwright test passes against the running stack: log in, start, submit a correct
+- [x] `npm run build` and `npm run lint` pass with no errors.
+- [x] Unit tests (vitest) for the guard module pass: event mapping and blur timing.
+- [x] One Playwright test passes against the running stack: log in, start, submit a correct
       sample solution, see "passed" feedback.
 
 ## Step 6: Staff frontend
