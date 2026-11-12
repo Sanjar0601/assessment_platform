@@ -19,6 +19,7 @@ dependencies = [
     "openpyxl>=3.1.0",
     "python-jose[cryptography]>=3.3.0",
     "passlib[bcrypt]>=1.7.4",
+    "click>=8.1.0",
 ]
 
 [project.optional-dependencies]
@@ -36,7 +37,9 @@ include = ["app*", "worker*"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
 testpaths = ["tests"]
+filterwarnings = ["ignore::pytest.PytestCollectionWarning"]
 
 [tool.ruff]
 line-length = 100

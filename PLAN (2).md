@@ -37,16 +37,16 @@ Done when:
 
 ## Step 1: Database
 
-- [ ] SQLAlchemy models for every table in section 9, with the unique constraints.
-- [ ] One Alembic migration creating all of them.
-- [ ] CLI command `python -m app.cli create-admin <email> <password>`.
-- [ ] CLI command `python -m app.cli seed` loading everything in `samples/`.
-- [ ] `samples/`: 4 algorithm tasks, 3 theoretical tasks (at least one using stdin, one using
+- [x] SQLAlchemy models for every table in section 9, with the unique constraints.
+- [x] One Alembic migration creating all of them.
+- [x] CLI command `python -m app.cli create-admin <email> <password>`.
+- [x] CLI command `python -m app.cli seed` loading everything in `samples/`.
+- [x] `samples/`: 4 algorithm tasks, 3 theoretical tasks (at least one using stdin, one using
       AST rules, one with `unordered` compare), `students.csv` with 2 groups of 6 students.
 
 Done when:
-- [ ] `alembic upgrade head` works on an empty database, and `alembic downgrade base` works.
-- [ ] Model tests pass (create one of each, constraints reject duplicates).
+- [x] `alembic upgrade head` works on an empty database, and `alembic downgrade base` works.
+- [x] Model tests pass (create one of each, constraints reject duplicates).
 
 ## Step 2: Sandbox and grading (most important step)
 

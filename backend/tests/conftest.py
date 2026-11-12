@@ -5,8 +5,9 @@ Design:
 - Schema creation/teardown happens once per session via a sync fixture
   that runs asyncio.run() internally (no event loop sharing needed).
 - The FastAPI dependency override is set at module level.
-- Each test gets a fresh engine with NullPool, so there is never an
-  event-loop mismatch (NullPool creates a new connection every time).
+- A single session-scoped async engine is shared by all tests.  Each test
+  gets its own AsyncSession opened from that engine, then explicitly closed
+  (not via async-context-manager teardown which would run in the wrong loop).
 """
 
 import asyncio
@@ -84,6 +85,19 @@ def db_schema():
 
 
 # ---------------------------------------------------------------------------
+# Session-scoped async engine — lives for the entire test run on the
+# session event loop so teardown never crosses loop boundaries.
+# ---------------------------------------------------------------------------
+
+
+@pytest_asyncio.fixture(scope="session")
+async def _test_engine():
+    engine = create_async_engine(settings.database_test_url, poolclass=NullPool)
+    yield engine
+    await engine.dispose()
+
+
+# ---------------------------------------------------------------------------
 # FastAPI dependency override — set at module level so it applies regardless
 # of which event loop a test runs on.
 # ---------------------------------------------------------------------------
@@ -116,14 +130,18 @@ async def client() -> AsyncGenerator[AsyncClient, None]:
 
 
 # ---------------------------------------------------------------------------
-# DB session fixture (for future model tests)
+# DB session fixture (for model tests)
+# Opens a session on the session-scoped engine so all async work stays on
+# the same event loop.  The session is explicitly closed rather than relying
+# on context-manager teardown, which avoids loop-boundary RuntimeErrors.
 # ---------------------------------------------------------------------------
 
 
-@pytest_asyncio.fixture
-async def db_session() -> AsyncGenerator[AsyncSession, None]:
-    engine = create_async_engine(settings.database_test_url, poolclass=NullPool)
-    factory = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
-    async with factory() as session:
+@pytest_asyncio.fixture(loop_scope="session")
+async def db_session(_test_engine) -> AsyncGenerator[AsyncSession, None]:
+    factory = async_sessionmaker(_test_engine, class_=AsyncSession, expire_on_commit=False)
+    session = factory()
+    try:
         yield session
-    await engine.dispose()
+    finally:
+        await session.close()

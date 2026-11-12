@@ -1,0 +1,16 @@
+{
+  "type": "algorithm",
+  "title": "Average of List",
+  "statement": "Given a list of numbers, return their arithmetic mean as a float. Return 0.0 for an empty list.",
+  "function_name": "average",
+  "compare": "float",
+  "attempts": {"mode": "limited", "max": 5},
+  "test_time_limit_s": 2,
+  "tests": [
+    {"args": [[1, 2, 3, 4, 5]], "expected": 3.0, "visible": true},
+    {"args": [[10, 20]], "expected": 15.0, "visible": true},
+    {"args": [[]], "expected": 0.0, "visible": false},
+    {"args": [[7]], "expected": 7.0, "visible": false},
+    {"args": [[1, 2, 3]], "expected": 2.0, "visible": false}
+  ]
+}
