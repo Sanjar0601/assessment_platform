@@ -96,20 +96,20 @@ Done when, with tests for each line:
 
 ## Step 4: Staff API
 
-- [ ] Staff login, roles, admin staff management.
-- [ ] Task bank CRUD, JSON import with validation errors that name the field.
-- [ ] Courses, groups, CSV import, assessments, slots, variants, snapshots.
-- [ ] Live board, pause, resume, extend, close, restore, terminate, release, retake.
-- [ ] Results table, session detail, violation log, Excel export (openpyxl).
+- [x] Staff login, roles, admin staff management.
+- [x] Task bank CRUD, JSON import with validation errors that name the field.
+- [x] Courses, groups, CSV import, assessments, slots, variants, snapshots.
+- [x] Live board, pause, resume, extend, close, restore, terminate, release, retake.
+- [x] Results table, session detail, violation log, Excel export (openpyxl).
 
 Done when, with tests for each line:
-- [ ] A teacher cannot see another teacher's course results; admin can.
-- [ ] Editing a bank task after adding it to an assessment does not change the snapshot.
-- [ ] Restore requires a reason, resets strikes to 0, keeps old events, applies a new timer.
-- [ ] Extend adds minutes to every active session.
-- [ ] Retake result is capped at 70.
-- [ ] A theoretical task with no expected_stdout and no AST rule is rejected.
-- [ ] The Excel file opens with openpyxl and has one row per student.
+- [x] A teacher cannot see another teacher's course results; admin can.
+- [x] Editing a bank task after adding it to an assessment does not change the snapshot.
+- [x] Restore requires a reason, resets strikes to 0, keeps old events, applies a new timer.
+- [x] Extend adds minutes to every active session.
+- [x] Retake result is capped at 70.
+- [x] A theoretical task with no expected_stdout and no AST rule is rejected.
+- [x] The Excel file opens with openpyxl and has one row per student.
 
 ## Step 5: Student frontend
 

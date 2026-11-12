@@ -134,3 +134,30 @@ Format for new entries:
 - Chose: Results require the session to be in a completed state (finished/terminated/expired) AND either the assessment to be closed OR the session to be terminated.
 - Why: "scores are never shown before the assessment closes" (SPEC.md section 4); terminated sessions are an exception because the student sees the incident list immediately.
 
+## Step 4: Staff API
+
+## Staff auth uses bcrypt directly (not passlib)
+- Unclear: passlib 1.7.4 has a compatibility bug with bcrypt 5.x (the new bcrypt package lacks `__about__` attribute).
+- Chose: Call `bcrypt.hashpw` / `bcrypt.checkpw` directly instead of using passlib's CryptContext.
+- Why: passlib is not maintained; direct bcrypt API is stable and avoids the AttributeError crash.
+
+## Staff token stored in httpOnly cookie AND accepted from Bearer header
+- Unclear: SPEC.md says httpOnly cookie for staff login but tests often call endpoints directly without cookie handling.
+- Chose: `get_current_staff` accepts the token from the `staff_token` httpOnly cookie OR an `Authorization: Bearer <token>` header.
+- Why: Bearer header support makes test writing much simpler while still setting the cookie for browser use.
+
+## pause_start_at stored in strike_settings JSONB
+- Unclear: SPEC.md says "record pause_start_at" for the pause action but the Assessment model has no dedicated column.
+- Chose: Store `_pause_start_at` as an ISO-8601 string in the `strike_settings` JSONB column, prefixed with `_` to signal it is internal.
+- Why: Adding a migration column for a rarely-used timestamp is not worth the complexity at this stage; the JSONB column is already present.
+
+## Retake cap applied in results endpoint
+- Unclear: SPEC.md says "Retake: final = min(score, 70)" but does not say where the cap is applied.
+- Chose: The cap is applied only in the results API response (not stored); the raw score is preserved in session_task.score.
+- Why: Preserving the unrounded raw score allows teachers to see the actual performance; the cap is a display/reporting rule.
+
+## /tasks/import accepts both single object and array at top level
+- Unclear: SPEC.md says "one task object or a list of them" in the import format.
+- Chose: FastAPI route accepts `list[dict] | dict` as the request body; a single object is wrapped in a list before processing.
+- Why: Matches SPEC.md wording; pydantic v2 union types handle the disambiguation automatically.
+
