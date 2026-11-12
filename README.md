@@ -1,126 +1,80 @@
 # Code Checker
 
-A web application for conducting Python coding assessments in a classroom setting.
-Students solve tasks in a fullscreen browser session; code is graded automatically in a sandboxed container.
+A web app where students solve Python tasks in a fullscreen browser session.
+Code is graded automatically in a sandboxed Docker container.
 
-## Quick Start
+## Requirements
 
-### Requirements
+- Docker Desktop with WSL2 (Windows) or Docker Engine (Linux)
+- Port 80 must be free
 
-- Docker Desktop (with WSL2 on Windows)
-- Git
+## Quick start
 
-### Start the stack
+1. Clone the repo
+2. Copy `.env.example` to `.env` (edit SECRET_KEY in production)
+3. Build the sandbox image:
+   ```
+   docker build -t code-checker-sandbox ./backend/sandbox
+   ```
+4. Start everything:
+   ```
+   docker compose up -d --build
+   ```
+5. Run database migrations:
+   ```
+   docker compose exec api alembic upgrade head
+   ```
+6. Create the first admin:
+   ```
+   docker compose exec api python -m app.cli create-admin admin@example.com yourpassword
+   ```
+7. Load sample data:
+   ```
+   docker compose exec api python -m app.cli seed
+   ```
+8. Open http://localhost in Chrome or Edge
 
-```bash
-cp .env.example .env
-docker compose up -d --build
-```
+## Classroom firewall
 
-### Stop the stack
+Allow inbound TCP on port 80 from the classroom subnet in Windows Defender Firewall.
 
-```bash
-docker compose down
-```
-
-To also remove data volumes:
-
-```bash
-docker compose down -v
-```
-
-### Run database migrations
-
-```bash
-docker compose exec api alembic upgrade head
-```
-
-### Build the sandbox image
-
-The sandbox image must be built separately before grading will work:
-
-```bash
-docker build -t code-checker-sandbox ./backend/sandbox
-```
-
-This builds the `code-checker-sandbox:latest` image used for running student code.
-Run this once after cloning and after any changes to `backend/sandbox/runner.py`.
-
-### Run backend tests
-
-Non-grading tests (scoring, AST checker, API):
-
-```bash
-docker compose exec api pytest
-```
-
-Integration tests that run real sandbox containers (requires sandbox image):
-
-```bash
-docker compose exec worker pytest tests/test_grading.py
-```
-
-### Run frontend build (after npm install)
-
-```bash
-cd frontend
-npm install
-npm run build
-npm run lint
-npm test
-```
-
-### Run end-to-end tests (stack must be running)
-
-```bash
-cd frontend
-npx playwright test
-```
-
-## Create the first admin
-
-> Note: The CLI will be added in Step 1.
-
-```bash
-docker compose exec api python -m app.cli create-admin admin@example.com password
-```
-
-## Seed sample data
-
-> Note: The seed command will be added in Step 1.
-
-```bash
-docker compose exec api python -m app.cli seed
-```
-
-## View logs
-
-```bash
-docker compose logs -f api worker
-```
-
-## Architecture
+## Running tests
 
 ```
-Browser → nginx (port 80)
-            ├── /         → frontend static files
-            └── /api/     → FastAPI (api:8000)
-                              ├── PostgreSQL 16
-                              └── RabbitMQ → Celery worker (4 processes)
-                                               └── Docker sandbox containers
+docker compose exec api pytest                   # all backend tests
+docker compose exec worker pytest tests/test_grading.py  # sandbox tests (uses Docker)
+cd frontend && npm test                          # frontend unit tests (vitest)
 ```
 
-## Services
+## Running the load test
 
-| Service   | Purpose                              |
-|-----------|--------------------------------------|
-| postgres  | Primary database (PostgreSQL 16)     |
-| rabbitmq  | Message broker (RabbitMQ 3)          |
-| api       | FastAPI backend                      |
-| worker    | Celery worker, 4 processes           |
-| beat      | Celery beat scheduler (30 s jobs)    |
-| nginx     | Serves frontend, proxies /api        |
+First create the load-test admin account (one time):
 
-## Environment Variables
+```
+docker compose exec api python -m app.cli create-admin loadtest-admin@example.com loadtest1234
+```
 
-See `.env.example` for all required configuration. Never commit `.env` with real secrets.
+Then run the load test:
+
+```
+docker compose exec api python tests/load_test.py
+```
+
+## Stopping
+
+```
+docker compose down          # keep data
+docker compose down -v       # wipe everything
+```
+
+## Backup
+
+```
+docker compose exec postgres pg_dump -U app app > backup.sql
+```
+
+## Restore
+
+```
+cat backup.sql | docker compose exec -T postgres psql -U app app
+```
