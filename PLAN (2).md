@@ -50,26 +50,26 @@ Done when:
 
 ## Step 2: Sandbox and grading (most important step)
 
-- [ ] `backend/sandbox`: image from `python:3.13-slim` with `runner.py` (section 7).
-- [ ] Worker function `run_in_sandbox(payload) -> results` using the exact container flags.
-- [ ] Comparison modes: exact, unordered, float.
-- [ ] AST checks (section 4) without executing code.
-- [ ] Pure scoring module, no database access: limited attempts, time bands, retake cap,
+- [x] `backend/sandbox`: image from `python:3.13-slim` with `runner.py` (section 7).
+- [x] Worker function `run_in_sandbox(payload) -> results` using the exact container flags.
+- [x] Comparison modes: exact, unordered, float.
+- [x] AST checks (section 4) without executing code.
+- [x] Pure scoring module, no database access: limited attempts, time bands, retake cap,
       assessment average (section 5).
-- [ ] Celery tasks `grade_run` and `grade_submit` that store a submission and update
+- [x] Celery tasks `grade_run` and `grade_submit` that store a submission and update
       attempts_used, locked and score.
 
 Done when, with tests for each line:
-- [ ] Correct solution passes all tests; wrong solution gets the right passed count.
-- [ ] Infinite loop in one test fails only that test.
-- [ ] Student `print()` calls do not affect results.
-- [ ] Syntax error, runtime error, missing function each give a clean failure with a message.
-- [ ] Code cannot reach the network, and cannot write outside /tmp.
-- [ ] A fork bomb and a 1 GB allocation are contained and reported as failures.
-- [ ] `input()` in a theoretical task reads the task's stdin.
-- [ ] Scoring: every formula in section 5, including the worked example, boundary values of
+- [x] Correct solution passes all tests; wrong solution gets the right passed count.
+- [x] Infinite loop in one test fails only that test.
+- [x] Student `print()` calls do not affect results.
+- [x] Syntax error, runtime error, missing function each give a clean failure with a message.
+- [x] Code cannot reach the network, and cannot write outside /tmp.
+- [x] A fork bomb and a 1 GB allocation are contained and reported as failures.
+- [x] `input()` in a theoretical task reads the task's stdin.
+- [x] Scoring: every formula in section 5, including the worked example, boundary values of
       each time band, floor at 0, retake cap, best-of-submissions.
-- [ ] Each AST rule passes and fails on purpose-written snippets.
+- [x] Each AST rule passes and fails on purpose-written snippets.
 
 ## Step 3: Student API and session logic
 

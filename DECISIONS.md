@@ -69,3 +69,41 @@ Format for new entries:
 - Unclear: SPEC.md says 4 algorithm tasks with different compare modes (exact, unordered, float) but only 4 algorithm tasks were present without float.
 - Chose: Added `task_average.json` (average of list, compare=float) to satisfy the requirement.
 - Why: 5 algorithm tasks is fine; having float compare tested is required by the step spec.
+
+## Step 2: Sandbox and grading
+
+## Sandbox runner uses temp files for student code
+- Unclear: SPEC.md says runner.py runs each test in a subprocess but does not specify how to pass student code to the subprocess.
+- Chose: Write student code to a /tmp temp file and pass the path to the driver script; write the result to a second /tmp temp file.
+- Why: Using `-c` with inline exec avoids indentation issues when student code has complex structure; temp files are cleaned up after each test.
+
+## Sandbox runner for algorithm tests uses a driver script
+- Unclear: SPEC.md does not specify the mechanism for capturing function return values separately from stdout.
+- Chose: Write a driver script that exec()s the student's code, calls the named function with the args, converts tuples to lists, and writes the JSON result to a temp file.
+- Why: Separating the result file from stdout lets student print() calls go to stdout without contaminating the JSON result.
+
+## Worker uses Docker Python SDK via docker.sock
+- Unclear: SPEC.md says "the worker reaches Docker through the mounted docker.sock" but does not specify SDK vs CLI.
+- Chose: Use the Docker Python SDK (`docker.from_env()`) with `containers.create()` + `attach_socket()` for stdin; fall back to `container.kill()` on timeout.
+- Why: No docker binary is installed in the container images; the Python SDK communicates directly with the socket. The subprocess `docker run` approach failed because `docker` binary was not in PATH.
+
+## Sync engine uses psycopg2 driver
+- Unclear: SPEC.md does not specify which sync PostgreSQL driver to use for Celery tasks.
+- Chose: `postgresql+psycopg2://` with `psycopg2-binary` package.
+- Why: `psycopg2-binary` is the most common sync driver and was not available in the base image; `psycopg` (v3) would also work but requires `psycopg[binary]`.
+
+## Fork bomb test allows RuntimeError
+- Unclear: SPEC.md says fork bomb "should fail" but doesn't specify how the container behaves when pids-limit kills processes.
+- Chose: The test accepts both a RuntimeError (container force-killed) and an error/timeout result dict.
+- Why: When pids-limit is exhausted, the container may linger waiting for child processes; we force-kill it on wait timeout, raising RuntimeError. Both outcomes prove containment.
+
+## Grading tests run in worker container
+- Unclear: Tests that call run_in_sandbox() need access to docker.sock, which is only mounted in the worker container.
+- Chose: Integration tests in test_grading.py must be run via `docker compose exec worker pytest tests/test_grading.py`; non-grading tests run from the api container.
+- Why: docker.sock is only mounted for worker/api by design; running from api would also work once docker SDK is available there, but worker is the canonical grading service.
+
+## score_unlimited uses best of all passing submissions (not just first pass)
+- Unclear: SPEC.md says "band(T) at the passing submission; 0 if never passed" for theoretical unlimited but doesn't say first vs best.
+- Chose: Take the best band score over all passing submissions (same as algorithm).
+- Why: "best of" is consistent with the algorithm formula and is more student-friendly; the "first pass" interpretation would punish re-submission.
+

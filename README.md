@@ -35,10 +35,29 @@ docker compose down -v
 docker compose exec api alembic upgrade head
 ```
 
+### Build the sandbox image
+
+The sandbox image must be built separately before grading will work:
+
+```bash
+docker build -t code-checker-sandbox ./backend/sandbox
+```
+
+This builds the `code-checker-sandbox:latest` image used for running student code.
+Run this once after cloning and after any changes to `backend/sandbox/runner.py`.
+
 ### Run backend tests
+
+Non-grading tests (scoring, AST checker, API):
 
 ```bash
 docker compose exec api pytest
+```
+
+Integration tests that run real sandbox containers (requires sandbox image):
+
+```bash
+docker compose exec worker pytest tests/test_grading.py
 ```
 
 ### Run frontend build (after npm install)
