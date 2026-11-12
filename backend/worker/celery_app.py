@@ -7,7 +7,7 @@ celery_app = Celery(
     "code_checker",
     broker=settings.rabbitmq_url,
     backend="rpc://",
-    include=["worker.tasks"],
+    include=["worker.tasks", "worker.beat_tasks"],
 )
 
 celery_app.conf.update(
@@ -19,10 +19,9 @@ celery_app.conf.update(
     worker_prefetch_multiplier=1,
     task_acks_late=True,
     beat_schedule={
-        # Will be populated in Step 3: session expiry check every 30s
-        # "check-expired-sessions": {
-        #     "task": "worker.tasks.check_expired_sessions",
-        #     "schedule": 30.0,
-        # },
+        "check-expired-sessions": {
+            "task": "worker.beat_tasks.check_expired_sessions",
+            "schedule": 30.0,
+        },
     },
 )

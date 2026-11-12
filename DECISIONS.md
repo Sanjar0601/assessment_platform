@@ -107,3 +107,30 @@ Format for new entries:
 - Chose: Take the best band score over all passing submissions (same as algorithm).
 - Why: "best of" is consistent with the algorithm formula and is more student-friendly; the "first pass" interpretation would punish re-submission.
 
+## Step 3: Student API and session logic
+
+## Two-token auth flow for students
+- Unclear: SPEC.md says students pick group+name (no password) and get an httpOnly cookie for resume. It does not say what the cookie contains before an assessment is started.
+- Chose: POST /auth/student sets a short-lived JWT (HS256, 12h, type="student_auth") in the session_token cookie. POST /assessments/{id}/start replaces it with a UUID session token whose SHA-256 hash is stored in session.token_hash. Both tokens are accepted by the auth middleware.
+- Why: The session row requires a non-null assessment_id, so it cannot be created at login time. A lightweight JWT avoids a separate pre-session table.
+
+## Visible tests include expected values
+- Unclear: SPEC.md says visible tests are shown "with args and expected". The task says "NEVER include hidden test args/expected values" but is silent on whether visible tests show expected.
+- Chose: Include expected values for visible=True tests in GET /sessions/{id} response. Hidden test args/expected are never sent.
+- Why: SPEC.md section 4 says visible tests are "shown with args and expected". The constraint only applies to hidden tests.
+
+## Beat job tests use patched sync DB
+- Unclear: Celery beat tasks use get_sync_db() which connects to the production database, but tests write to the test database.
+- Chose: Patch worker.beat_tasks.get_sync_db in beat job tests to return a session connected to the test database (postgresql+psycopg2 URL from settings.database_test_url).
+- Why: Tests need to verify beat job behavior against data they control; patching is the standard approach for testing side-effectful sync functions.
+
+## Heartbeat stores state as events
+- Unclear: The away strike logic requires knowing the last focused/fullscreen state between heartbeats. SPEC.md does not specify where to store this state.
+- Chose: Each heartbeat call writes an Event row (type="heartbeat", is_strike=False) with focused/fullscreen state in the details JSONB. The beat job reads the most recent heartbeat event to determine state for the away strike check.
+- Why: Re-using the Event table avoids adding columns to the Session table; the event log provides a natural audit trail.
+
+## Result endpoint access rules
+- Unclear: SPEC.md says "only after assessment closes (or terminated = incident list)" but doesn't state whether a finished/expired session can view results while assessment is still open.
+- Chose: Results require the session to be in a completed state (finished/terminated/expired) AND either the assessment to be closed OR the session to be terminated.
+- Why: "scores are never shown before the assessment closes" (SPEC.md section 4); terminated sessions are an exception because the student sees the incident list immediately.
+

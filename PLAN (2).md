@@ -73,26 +73,26 @@ Done when, with tests for each line:
 
 ## Step 3: Student API and session logic
 
-- [ ] Student login, single session, cookie resume, login log.
-- [ ] Start session: shuffle, variant choice, snapshot use.
-- [ ] Session endpoints from section 10: open, draft, run, submit, jobs, finish, result.
-- [ ] Feedback rules (section 4) and response filtering: no hidden tests, no expected values.
-- [ ] Events and heartbeat: debounce, strike settings, away strikes, flags, termination.
-- [ ] Beat job every 30 s: timer expiry, auto-submit, heartbeat gap flags, away strikes.
-- [ ] Pause handling: no strikes, clocks frozen.
-- [ ] Rate limit on Run; code size limit.
+- [x] Student login, single session, cookie resume, login log.
+- [x] Start session: shuffle, variant choice, snapshot use.
+- [x] Session endpoints from section 10: open, draft, run, submit, jobs, finish, result.
+- [x] Feedback rules (section 4) and response filtering: no hidden tests, no expected values.
+- [x] Events and heartbeat: debounce, strike settings, away strikes, flags, termination.
+- [x] Beat job every 30 s: timer expiry, auto-submit, heartbeat gap flags, away strikes.
+- [x] Pause handling: no strikes, clocks frozen.
+- [x] Rate limit on Run; code size limit.
 
 Done when, with tests for each line:
-- [ ] Second login is refused with 409; same cookie resumes.
-- [ ] Student A gets 403/404 on student B's session.
-- [ ] No student response contains hidden test args or any expected value.
-- [ ] fullscreen_exit + blur + tab_hidden within 2 s = exactly one strike.
-- [ ] Third strike terminates, auto-submits and grades; result is Fail with a real score.
-- [ ] `blur_short` creates a flag and no strike.
-- [ ] 30 s of heartbeats with focused=false adds a strike; none while paused.
-- [ ] Expired timer closes the session without any browser request.
-- [ ] Limited attempts are enforced; a locked task refuses submissions.
-- [ ] Scores are hidden until the assessment is closed.
+- [x] Second login is refused with 409; same cookie resumes.
+- [x] Student A gets 403/404 on student B's session.
+- [x] No student response contains hidden test args or any expected value.
+- [x] fullscreen_exit + blur + tab_hidden within 2 s = exactly one strike.
+- [x] Third strike terminates, auto-submits and grades; result is Fail with a real score.
+- [x] `blur_short` creates a flag and no strike.
+- [x] 30 s of heartbeats with focused=false adds a strike; none while paused.
+- [x] Expired timer closes the session without any browser request.
+- [x] Limited attempts are enforced; a locked task refuses submissions.
+- [x] Scores are hidden until the assessment is closed.
 
 ## Step 4: Staff API
 
