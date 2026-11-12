@@ -1,0 +1,29 @@
+{
+  "app": {
+    "title": "Code Checker",
+    "loading": "Loading..."
+  },
+  "nav": {
+    "login": "Login",
+    "logout": "Logout"
+  },
+  "login": {
+    "title": "Student Login",
+    "group": "Select group",
+    "name": "Select your name",
+    "submit": "Login",
+    "staff_login": "Staff login"
+  },
+  "assessment": {
+    "available": "Available assessments",
+    "start": "Start",
+    "submit": "Submit",
+    "run": "Run",
+    "attempts_left": "Attempts left: {{count}}",
+    "timer": "Time remaining: {{time}}"
+  },
+  "error": {
+    "browser": "Please use Chrome or Edge.",
+    "fullscreen_required": "This assessment requires fullscreen. Click to continue."
+  }
+}

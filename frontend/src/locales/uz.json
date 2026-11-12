@@ -1,0 +1,29 @@
+{
+  "app": {
+    "title": "Kod Tekshiruvchi",
+    "loading": "Yuklanmoqda..."
+  },
+  "nav": {
+    "login": "Kirish",
+    "logout": "Chiqish"
+  },
+  "login": {
+    "title": "Talaba kirishi",
+    "group": "Guruhni tanlang",
+    "name": "Ismingizni tanlang",
+    "submit": "Kirish",
+    "staff_login": "Xodim kirishi"
+  },
+  "assessment": {
+    "available": "Mavjud testlar",
+    "start": "Boshlash",
+    "submit": "Yuborish",
+    "run": "Ishga tushirish",
+    "attempts_left": "Qolgan urinishlar: {{count}}",
+    "timer": "Qolgan vaqt: {{time}}"
+  },
+  "error": {
+    "browser": "Iltimos Chrome yoki Edge brauzeridan foydalaning.",
+    "fullscreen_required": "Bu test to'liq ekran rejimini talab qiladi. Davom etish uchun bosing."
+  }
+}

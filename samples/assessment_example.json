@@ -1,0 +1,21 @@
+{
+  "title": "Python Basics — Classwork 1",
+  "kind": "classwork",
+  "timer_min": 45,
+  "shuffle": true,
+  "strike_limit": 3,
+  "slots": [
+    {
+      "position": 1,
+      "variants": ["task_two_sum", "task_fibonacci"]
+    },
+    {
+      "position": 2,
+      "variants": ["task_student_class"]
+    },
+    {
+      "position": 3,
+      "variants": ["task_palindrome", "task_loop_count"]
+    }
+  ]
+}

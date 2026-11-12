@@ -1,0 +1,11 @@
+{
+  "type": "theoretical",
+  "title": "Student Class",
+  "statement": "Define a class Student with attributes name and grade. Read a name and a grade from stdin, create a Student instance, and print it as 'Name: Grade' (e.g. 'Ali: 90').",
+  "attempts": {"mode": "unlimited", "time_bands_min": {"best": 5, "average": 10, "worst": 20}},
+  "checks": {
+    "stdin": "Ali\n90\n",
+    "expected_stdout": "Ali: 90",
+    "ast": [{"rule": "defines_class", "name": "Student"}]
+  }
+}

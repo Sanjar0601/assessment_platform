@@ -1,0 +1,16 @@
+{
+  "type": "algorithm",
+  "title": "Palindrome Check",
+  "statement": "Return True if the given string is a palindrome (case-insensitive), False otherwise.",
+  "function_name": "is_palindrome",
+  "compare": "exact",
+  "attempts": {"mode": "unlimited", "time_bands_min": {"best": 5, "average": 10, "worst": 20}},
+  "test_time_limit_s": 2,
+  "tests": [
+    {"args": ["racecar"], "expected": true, "visible": true},
+    {"args": ["hello"], "expected": false, "visible": true},
+    {"args": ["Madam"], "expected": true, "visible": false},
+    {"args": ["level"], "expected": true, "visible": false},
+    {"args": ["python"], "expected": false, "visible": false}
+  ]
+}

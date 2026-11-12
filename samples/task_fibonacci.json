@@ -1,0 +1,16 @@
+{
+  "type": "algorithm",
+  "title": "Fibonacci",
+  "statement": "Return the N-th Fibonacci number (0-indexed). fib(0)=0, fib(1)=1.",
+  "function_name": "fib",
+  "compare": "exact",
+  "attempts": {"mode": "limited", "max": 5},
+  "test_time_limit_s": 2,
+  "tests": [
+    {"args": [0], "expected": 0, "visible": true},
+    {"args": [1], "expected": 1, "visible": true},
+    {"args": [6], "expected": 8, "visible": false},
+    {"args": [10], "expected": 55, "visible": false},
+    {"args": [15], "expected": 610, "visible": false}
+  ]
+}

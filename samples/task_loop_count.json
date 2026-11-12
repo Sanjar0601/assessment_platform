@@ -1,0 +1,11 @@
+{
+  "type": "theoretical",
+  "title": "Count Down with Loop",
+  "statement": "Read an integer N from stdin. Print all integers from N down to 1 (one per line) using a loop.",
+  "attempts": {"mode": "limited", "max": 5},
+  "checks": {
+    "stdin": "5\n",
+    "expected_stdout": "5\n4\n3\n2\n1",
+    "ast": [{"rule": "uses_loop"}]
+  }
+}

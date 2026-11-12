@@ -1,0 +1,10 @@
+{
+  "type": "theoretical",
+  "title": "Sum of Two Numbers",
+  "statement": "Read two integers from stdin (one per line) and print their sum.",
+  "attempts": {"mode": "limited", "max": 5},
+  "checks": {
+    "stdin": "17\n25\n",
+    "expected_stdout": "42"
+  }
+}

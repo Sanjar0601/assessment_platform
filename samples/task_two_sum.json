@@ -1,0 +1,15 @@
+{
+  "type": "algorithm",
+  "title": "Two Sum",
+  "statement": "Given a list of integers and a target, return the indices of the two numbers that add up to the target.",
+  "function_name": "two_sum",
+  "compare": "unordered",
+  "attempts": {"mode": "limited", "max": 5},
+  "test_time_limit_s": 2,
+  "tests": [
+    {"args": [[2, 7, 11, 15], 9], "expected": [0, 1], "visible": true},
+    {"args": [[3, 2, 4], 6], "expected": [1, 2], "visible": true},
+    {"args": [[3, 3], 6], "expected": [0, 1], "visible": false},
+    {"args": [[1, 2, 3, 4, 5], 9], "expected": [3, 4], "visible": false}
+  ]
+}

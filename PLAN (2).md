@@ -25,15 +25,15 @@ README.md
 
 ## Step 0: Scaffold
 
-- [ ] Create the layout above, `docker-compose.yml` (api, worker, beat, postgres, rabbitmq,
+- [x] Create the layout above, `docker-compose.yml` (api, worker, beat, postgres, rabbitmq,
       nginx), `.env.example`, backend `pyproject.toml`, frontend Vite project.
-- [ ] `GET /api/health` returns ok and checks the database connection.
-- [ ] pytest runs inside the api container against a separate test database.
-- [ ] README.md: how to start, stop, run tests, and create the first admin.
+- [x] `GET /api/health` returns ok and checks the database connection.
+- [x] pytest runs inside the api container against a separate test database.
+- [x] README.md: how to start, stop, run tests, and create the first admin.
 
 Done when:
-- [ ] `docker compose up -d --build` starts every service with no errors.
-- [ ] `docker compose exec api pytest` passes (one health test).
+- [x] `docker compose up -d --build` starts every service with no errors.
+- [x] `docker compose exec api pytest` passes (one health test).
 
 ## Step 1: Database
 
