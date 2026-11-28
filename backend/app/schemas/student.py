@@ -74,6 +74,7 @@ class SessionTaskOut(BaseModel):
     title: str
     statement: str
     function_name: str | None
+    function_params: str | None
     attempts_left: int | None  # None = unlimited
     locked: bool
     draft_code: str

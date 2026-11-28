@@ -14,7 +14,9 @@
     "submit": "Kirish",
     "staff_login": "Xodim kirishi",
     "select_group_first": "Avval guruhni tanlang",
-    "logging_in": "Kirilmoqda..."
+    "logging_in": "Kirilmoqda...",
+    "tab_student": "Talaba",
+    "tab_admin": "Admin"
   },
   "assessment": {
     "available": "Mavjud testlar",
@@ -51,7 +53,14 @@
     "autosaved": "Saqlandi",
     "task_list": "Vazifalar",
     "finish": "Tugatish",
-    "finish_confirm": "Haqiqatan ham testni tugatmoqchimisiz?"
+    "finish_confirm": "Haqiqatan ham testni tugatmoqchimisiz?",
+    "feedback_all_visible_passed": "Barcha {{passed}}/{{total}} ko'rinadigan testlar o'tdi ✓",
+    "feedback_visible_tests": "{{passed}}/{{total}} ko'rinadigan testlar o'tdi",
+    "feedback_all_passed": "Barcha {{passed}}/{{total}} testlar o'tdi ✓",
+    "feedback_tests_passed": "{{passed}}/{{total}} testlar o'tdi",
+    "feedback_passed": "O'tdi ✓",
+    "feedback_failed": "O'tmadi",
+    "feedback_timeout": "Vaqt chegarasi oshdi"
   },
   "result": {
     "title": "Test natijalari",
@@ -120,6 +129,7 @@
       "field_type": "Turi",
       "field_statement": "Topshiriq",
       "field_function_name": "Funksiya nomi",
+      "field_function_params": "Funksiya parametrlari",
       "field_compare_mode": "Taqqoslash usuli",
       "field_attempt_mode": "Urinish rejimi",
       "field_max_attempts": "Maksimal urinishlar",
@@ -199,11 +209,22 @@
     "results": {
       "title": "Natijalar",
       "col_student": "Talaba",
+      "col_group": "Guruh",
       "col_final": "Yakuniy",
+      "col_status": "Holat",
       "col_flags": "Belgilar",
       "export_excel": "Excel yuklab olish",
       "empty": "Hali natijalar yo'q.",
-      "detail": "Batafsil"
+      "filter_group": "Guruh bo'yicha filtrlash",
+      "all_groups": "Barcha guruhlar",
+      "all_statuses": "Barcha holatlar",
+      "all_flags": "Barcha belgilar",
+      "flag_none": "Belgisiz",
+      "detail": "Batafsil",
+      "flag_retake": "Qayta topshirish",
+      "flag_terminated": "Tugatilgan",
+      "retake": "Qayta topshirish",
+      "confirm_retake": "{{name}} ga qayta topshirishga ruxsat berilsinmi? Ball 70 dan oshmasligi mumkin."
     },
     "session_detail": {
       "title": "Sessiya tafsilotlari",

@@ -3,6 +3,7 @@
   "title": "Maximum Subarray Sum",
   "statement": "Given a list of integers, return the maximum sum of any contiguous subarray (Kadane's algorithm).",
   "function_name": "max_subarray_sum",
+  "function_params": "nums",
   "compare": "exact",
   "attempts": {"mode": "limited", "max": 3},
   "test_time_limit_s": 2,

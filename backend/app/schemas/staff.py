@@ -123,6 +123,7 @@ class TaskCreateRequest(BaseModel):
     title: str
     statement: str
     function_name: str | None = None
+    function_params: str | None = None
     compare_mode: str | None = None
     checks: dict | None = None
     attempt_mode: str = "limited"
@@ -145,6 +146,7 @@ class TaskUpdateRequest(BaseModel):
     title: str | None = None
     statement: str | None = None
     function_name: str | None = None
+    function_params: str | None = None
     compare_mode: str | None = None
     checks: dict | None = None
     attempt_mode: str | None = None
@@ -163,6 +165,7 @@ class TaskOut(BaseModel):
     title: str
     statement: str
     function_name: str | None
+    function_params: str | None
     compare_mode: str | None
     checks: dict | None
     attempt_mode: str

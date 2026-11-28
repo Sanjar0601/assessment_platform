@@ -10,7 +10,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.deps import create_staff_token
+from app.api.deps import create_staff_token, get_current_staff
 from app.core.database import get_db
 from app.models.models import StaffUser
 from app.schemas.staff import StaffLoginRequest, StaffLoginResponse
@@ -55,3 +55,14 @@ async def staff_login(
         role=staff.role,
         full_name=staff.full_name,
     )
+
+
+@router.get("/auth/staff/me")
+async def staff_me(
+    staff: StaffUser = Depends(get_current_staff),
+) -> Any:
+    return {
+        "id": str(staff.id),
+        "role": staff.role.value if hasattr(staff.role, "value") else staff.role,
+        "full_name": staff.full_name,
+    }

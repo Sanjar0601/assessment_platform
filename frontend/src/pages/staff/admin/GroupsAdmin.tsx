@@ -75,7 +75,7 @@ export default function GroupsAdmin() {
 
   return (
     <div style={{ fontFamily: 'sans-serif', minHeight: '100vh', background: '#f5f5f5' }}>
-      <StaffNav role={auth.role} />
+      <StaffNav role={auth.role} fullName={auth.full_name} />
       <div style={{ padding: '1.5rem', maxWidth: '700px', margin: '0 auto' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
           <h2 style={{ margin: 0 }}>{t('staff.groups.title')}</h2>

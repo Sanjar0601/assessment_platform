@@ -72,7 +72,7 @@ export default function LiveBoard() {
   }
 
   async function handleTerminate(row: LiveStudentRow) {
-    if (!confirm(t('staff.live.confirm_terminate', { name: row.student_name }))) return
+    if (!confirm(t('staff.live.confirm_terminate', { name: row.full_name }))) return
     try {
       await terminateSession(row.session_id)
       await refresh()
@@ -96,7 +96,7 @@ export default function LiveBoard() {
 
   return (
     <div style={{ fontFamily: 'sans-serif', minHeight: '100vh', background: '#f5f5f5' }}>
-      <StaffNav role={auth.role} />
+      <StaffNav role={auth.role} fullName={auth.full_name} />
       {restoreTarget && (
         <RestoreDialog
           onConfirm={handleRestore}
@@ -174,7 +174,7 @@ export default function LiveBoard() {
                 ) : (
                   data.students.map((row) => (
                     <tr key={row.session_id} style={{ borderBottom: '1px solid #eee' }}>
-                      <td style={tdStyle}>{row.student_name}</td>
+                      <td style={tdStyle}>{row.full_name}</td>
                       <td style={tdStyle}>
                         <span style={{ color: row.status === 'active' ? '#1a7a1a' : row.status === 'terminated' ? '#c00' : '#888' }}>
                           {row.status}
@@ -183,7 +183,7 @@ export default function LiveBoard() {
                       <td style={tdStyle}>{row.current_task ?? '—'}</td>
                       <td style={tdStyle}>{row.strikes}</td>
                       <td style={tdStyle}>
-                        {row.last_heartbeat ? new Date(row.last_heartbeat).toLocaleTimeString() : '—'}
+                        {row.last_heartbeat_at ? new Date(row.last_heartbeat_at).toLocaleTimeString() : '—'}
                       </td>
                       <td style={tdStyle}>
                         {row.flags.length > 0 ? row.flags.join(', ') : '—'}

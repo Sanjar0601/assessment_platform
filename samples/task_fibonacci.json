@@ -3,6 +3,7 @@
   "title": "Fibonacci",
   "statement": "Return the N-th Fibonacci number (0-indexed). fib(0)=0, fib(1)=1.",
   "function_name": "fib",
+  "function_params": "n",
   "compare": "exact",
   "attempts": {"mode": "limited", "max": 5},
   "test_time_limit_s": 2,

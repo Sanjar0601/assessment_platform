@@ -431,35 +431,41 @@ async def start_session(
     if cg_result.scalar_one_or_none() is None:
         raise HTTPException(status_code=403, detail="Student not enrolled in this assessment")
 
-    # Check if any session already exists for this (assessment, student, non-retake)
+    # Check for any existing sessions for this (assessment, student)
     all_sessions_result = await db.execute(
         select(Session).where(
             and_(
                 Session.assessment_id == assessment_id,
                 Session.student_id == student.id,
-                Session.is_retake == False,  # noqa: E712
             )
-        )
+        ).order_by(Session.started_at.desc())
     )
-    existing = all_sessions_result.scalar_one_or_none()
-    if existing is not None:
-        if existing.status == SessionStatus.active:
-            # Return existing active session
-            response = JSONResponse(content={"session_id": existing.id})
-            response.set_cookie(
-                key="session_token",
-                value=request.cookies.get("session_token", ""),
-                httponly=True,
-                samesite="lax",
-            )
-            return response
-        else:
-            # Finished/terminated/expired session already exists for this assessment
-            # Allow restart by raising 409 with clear message; student sees it
-            raise HTTPException(
-                status_code=400,
-                detail="You have already completed this assessment.",
-            )
+    existing_sessions = all_sessions_result.scalars().all()
+
+    # Check for an active session (retake or original) — rejoin it
+    active_session = next(
+        (s for s in existing_sessions if s.status == SessionStatus.active), None
+    )
+    if active_session is not None:
+        # Generate a new token for this session so the student can authenticate
+        new_raw_token = str(uuid.uuid4())
+        active_session.token_hash = _hash_token(new_raw_token)
+        await db.commit()
+        response = JSONResponse(content={"session_id": active_session.id})
+        response.set_cookie(
+            key="session_token",
+            value=new_raw_token,
+            httponly=True,
+            samesite="lax",
+        )
+        return response
+
+    # If only completed sessions exist and no active retake, block
+    if existing_sessions:
+        raise HTTPException(
+            status_code=400,
+            detail="You have already completed this assessment.",
+        )
 
     # Create session token
     raw_token = str(uuid.uuid4())
@@ -542,6 +548,7 @@ def _build_session_task_out(st: SessionTask, assessment: Assessment) -> SessionT
     title = frozen.get("title", "")
     statement = frozen.get("statement", "")
     function_name = frozen.get("function_name")
+    function_params = frozen.get("function_params")
     attempt_mode = frozen.get("attempt_mode", "limited")
     max_attempts: int | None = frozen.get("max_attempts")
 
@@ -570,6 +577,7 @@ def _build_session_task_out(st: SessionTask, assessment: Assessment) -> SessionT
         title=title,
         statement=statement,
         function_name=function_name,
+        function_params=function_params,
         attempts_left=attempts_left,
         locked=st.locked,
         draft_code=st.draft_code or "",

@@ -4,9 +4,10 @@ import client from '../api/client'
 
 interface Props {
   role: 'admin' | 'teacher'
+  fullName: string
 }
 
-export default function StaffNav({ role }: Props) {
+export default function StaffNav({ role, fullName }: Props) {
   const { t } = useTranslation()
   const navigate = useNavigate()
 
@@ -16,7 +17,7 @@ export default function StaffNav({ role }: Props) {
     } catch {
       // ignore errors
     }
-    navigate('/staff/login')
+    navigate('/login')
   }
 
   const linkStyle: React.CSSProperties = {
@@ -61,6 +62,9 @@ export default function StaffNav({ role }: Props) {
         </>
       )}
       <div style={{ flex: 1 }} />
+      <span style={{ color: '#fff', fontSize: '0.9rem', marginRight: '0.5rem' }}>
+        {fullName}
+      </span>
       <button
         onClick={handleLogout}
         style={{

@@ -3,6 +3,7 @@
   "title": "Average of List",
   "statement": "Given a list of numbers, return their arithmetic mean as a float. Return 0.0 for an empty list.",
   "function_name": "average",
+  "function_params": "numbers",
   "compare": "float",
   "attempts": {"mode": "limited", "max": 5},
   "test_time_limit_s": 2,

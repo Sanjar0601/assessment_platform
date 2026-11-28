@@ -172,6 +172,16 @@ async def create_assessment(
     return _assessment_to_out(assessment)
 
 
+@router.get("/assessments/{assessment_id}", response_model=AssessmentOut)
+async def get_assessment(
+    assessment_id: str,
+    staff: StaffUser = Depends(get_current_staff),
+    db: AsyncSession = Depends(get_db),
+) -> AssessmentOut:
+    assessment = await _get_assessment_for_staff(assessment_id, staff, db)
+    return _assessment_to_out(assessment)
+
+
 @router.put("/assessments/{assessment_id}", response_model=AssessmentOut)
 async def update_assessment(
     assessment_id: str,
@@ -312,6 +322,7 @@ async def add_variant(
         "title": task.title,
         "statement": task.statement,
         "function_name": task.function_name,
+        "function_params": task.function_params,
         "compare_mode": task.compare_mode,
         "checks": task.checks,
         "attempt_mode": task.attempt_mode,
@@ -757,6 +768,8 @@ async def _build_results(assessment_id: str, staff: StaffUser, db: AsyncSession)
                 is_terminated=sess.status == SessionStatus.terminated,
             )
         )
+
+    students_out.sort(key=lambda s: (s.group, s.full_name))
 
     return AssessmentResultsOut(
         assessment_id=assessment_id,

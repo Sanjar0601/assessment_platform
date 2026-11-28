@@ -234,6 +234,7 @@ class Task(Base):
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     statement: Mapped[str] = mapped_column(Text, nullable=False)
     function_name: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    function_params: Mapped[str | None] = mapped_column(String(512), nullable=True)
     compare_mode: Mapped[str | None] = mapped_column(String(32), nullable=True)
     checks: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
     attempt_mode: Mapped[str] = mapped_column(

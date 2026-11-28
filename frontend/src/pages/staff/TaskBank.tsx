@@ -55,7 +55,7 @@ export default function TaskBank() {
 
   return (
     <div style={{ fontFamily: 'sans-serif', minHeight: '100vh', background: '#f5f5f5' }}>
-      <StaffNav role={auth.role} />
+      <StaffNav role={auth.role} fullName={auth.full_name} />
       <div style={{ padding: '1.5rem', maxWidth: '900px', margin: '0 auto' }}>
         <div
           style={{

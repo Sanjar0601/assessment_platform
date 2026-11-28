@@ -112,7 +112,8 @@ export default function AssessmentBuilder() {
   async function handleAddSlot() {
     if (!id) return
     try {
-      const slot = await addSlot(id)
+      const nextPos = slots.length > 0 ? Math.max(...slots.map((s) => s.position ?? 0)) + 1 : 1
+      const slot = await addSlot(id, nextPos)
       setSlots([...slots, slot])
     } catch {
       setError(t('error.generic'))
@@ -120,8 +121,9 @@ export default function AssessmentBuilder() {
   }
 
   async function handleAddVariant(slotId: string, taskId: string) {
+    if (!id) return
     try {
-      const variant = await addVariant(slotId, taskId)
+      const variant = await addVariant(id, slotId, taskId)
       setSlots(
         slots.map((s) =>
           s.id === slotId ? { ...s, variants: [...s.variants, variant] } : s,
@@ -135,8 +137,9 @@ export default function AssessmentBuilder() {
   }
 
   async function handleRemoveVariant(slotId: string, variantId: string) {
+    if (!id) return
     try {
-      await removeVariant(variantId)
+      await removeVariant(id, slotId, variantId)
       setSlots(
         slots.map((s) =>
           s.id === slotId
@@ -172,7 +175,7 @@ export default function AssessmentBuilder() {
 
   return (
     <div style={{ fontFamily: 'sans-serif', minHeight: '100vh', background: '#f5f5f5' }}>
-      <StaffNav role={auth.role} />
+      <StaffNav role={auth.role} fullName={auth.full_name} />
       <div style={{ padding: '1.5rem', maxWidth: '900px', margin: '0 auto' }}>
         <h2 style={{ margin: '0 0 1.5rem' }}>
           {isNew ? t('staff.assessments.new') : t('staff.assessments.edit')}

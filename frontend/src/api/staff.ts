@@ -23,6 +23,7 @@ export interface TaskOut {
   author_name?: string
   statement: string
   function_name?: string | null
+  function_params?: string | null
   compare_mode?: 'exact' | 'unordered' | 'float' | null
   attempt_mode: 'limited' | 'unlimited'
   max_attempts?: number | null
@@ -65,6 +66,7 @@ export interface TaskIn {
   type: 'algorithm' | 'theoretical'
   statement: string
   function_name?: string | null
+  function_params?: string | null
   compare_mode?: 'exact' | 'unordered' | 'float' | null
   attempt_mode: 'limited' | 'unlimited'
   max_attempts?: number | null
@@ -130,37 +132,41 @@ export interface SlotVariantOut {
 export interface LiveStudentRow {
   session_id: string
   student_id: string
-  student_name: string
+  full_name: string
   status: string
   current_task?: string | null
   strikes: number
-  last_heartbeat?: string | null
+  last_heartbeat_at?: string | null
   flags: string[]
+  score?: number | null
 }
 
 export interface LiveBoardData {
-  assessment_id: string
   status: string
   students: LiveStudentRow[]
 }
 
-export interface ResultTaskCol {
-  slot_id: string
+export interface ResultTaskScore {
+  task_id: string
   title: string
+  score: number | null
 }
 
 export interface ResultStudentRow {
   session_id: string
   student_id: string
-  student_name: string
-  scores: Record<string, number | null>
-  final_score: number | null
+  full_name: string
+  group: string
   status: string
-  flags: string[]
+  tasks: ResultTaskScore[]
+  final_score: number | null
+  is_retake: boolean
+  is_terminated: boolean
 }
 
 export interface AssessmentResults {
-  tasks: ResultTaskCol[]
+  assessment_id: string
+  task_titles: string[]
   students: ResultStudentRow[]
 }
 
@@ -276,7 +282,7 @@ export async function createCourse(name: string): Promise<CourseOut> {
 }
 
 export async function enrollGroup(courseId: string, groupId: string): Promise<void> {
-  await client.post(`/courses/${courseId}/groups`, { group_id: groupId })
+  await client.post(`/courses/${courseId}/enroll`, { group_id: groupId })
 }
 
 export async function unenrollGroup(courseId: string, groupId: string): Promise<void> {
@@ -315,18 +321,18 @@ export async function getSlots(assessmentId: string): Promise<SlotOut[]> {
   return res.data
 }
 
-export async function addSlot(assessmentId: string): Promise<SlotOut> {
-  const res = await client.post<SlotOut>(`/assessments/${assessmentId}/slots`)
+export async function addSlot(assessmentId: string, position?: number): Promise<SlotOut> {
+  const res = await client.post<SlotOut>(`/assessments/${assessmentId}/slots`, { position: position ?? 1 })
   return res.data
 }
 
-export async function addVariant(slotId: string, taskId: string): Promise<SlotVariantOut> {
-  const res = await client.post<SlotVariantOut>(`/slots/${slotId}/variants`, { task_id: taskId })
+export async function addVariant(assessmentId: string, slotId: string, taskId: string): Promise<SlotVariantOut> {
+  const res = await client.post<SlotVariantOut>(`/assessments/${assessmentId}/slots/${slotId}/variants`, { task_id: taskId })
   return res.data
 }
 
-export async function removeVariant(variantId: string): Promise<void> {
-  await client.delete(`/variants/${variantId}`)
+export async function removeVariant(assessmentId: string, slotId: string, variantId: string): Promise<void> {
+  await client.delete(`/assessments/${assessmentId}/slots/${slotId}/variants/${variantId}`)
 }
 
 export async function openAssessment(id: string): Promise<void> {
@@ -375,6 +381,10 @@ export async function terminateSession(sessionId: string): Promise<void> {
 
 export async function releaseStudent(studentId: string): Promise<void> {
   await client.post(`/students/${studentId}/release`)
+}
+
+export async function createRetake(assessmentId: string, studentIds: string[]): Promise<void> {
+  await client.post(`/assessments/${assessmentId}/retake`, { student_ids: studentIds })
 }
 
 // ---- Results ----

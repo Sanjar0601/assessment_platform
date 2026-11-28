@@ -5,7 +5,6 @@ import AssessmentList from './pages/AssessmentList'
 import PreStart from './pages/PreStart'
 import WorkingScreen from './pages/WorkingScreen'
 import ResultScreen from './pages/ResultScreen'
-import StaffLogin from './pages/staff/StaffLogin'
 import TaskBank from './pages/staff/TaskBank'
 import TaskForm from './pages/staff/TaskForm'
 import AssessmentListStaff from './pages/staff/AssessmentList'
@@ -33,7 +32,7 @@ export default function App() {
         <Route path="/sessions/:id/result" element={<ResultScreen />} />
 
         {/* Staff routes */}
-        <Route path="/staff/login" element={<StaffLogin />} />
+        <Route path="/staff/login" element={<Navigate to="/login" replace />} />
         <Route
           path="/staff/tasks"
           element={

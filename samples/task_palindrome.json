@@ -3,6 +3,7 @@
   "title": "Palindrome Check",
   "statement": "Return True if the given string is a palindrome (case-insensitive), False otherwise.",
   "function_name": "is_palindrome",
+  "function_params": "s",
   "compare": "exact",
   "attempts": {"mode": "unlimited", "time_bands_min": {"best": 5, "average": 10, "worst": 20}},
   "test_time_limit_s": 2,

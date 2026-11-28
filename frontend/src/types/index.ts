@@ -38,6 +38,7 @@ export interface SessionTask {
   title: string
   statement: string
   function_name: string | null
+  function_params: string | null
   attempts_left: number | null
   locked: boolean
   draft_code: string

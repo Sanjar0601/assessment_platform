@@ -14,7 +14,9 @@
     "submit": "Login",
     "staff_login": "Staff login",
     "select_group_first": "Select a group first",
-    "logging_in": "Logging in..."
+    "logging_in": "Logging in...",
+    "tab_student": "Student",
+    "tab_admin": "Admin"
   },
   "assessment": {
     "available": "Available assessments",
@@ -51,7 +53,14 @@
     "autosaved": "Saved",
     "task_list": "Tasks",
     "finish": "Finish",
-    "finish_confirm": "Are you sure you want to finish the assessment?"
+    "finish_confirm": "Are you sure you want to finish the assessment?",
+    "feedback_all_visible_passed": "All {{passed}} of {{total}} visible tests passed ✓",
+    "feedback_visible_tests": "{{passed}} of {{total}} visible tests passed",
+    "feedback_all_passed": "All {{passed}} of {{total}} tests passed ✓",
+    "feedback_tests_passed": "{{passed}} of {{total}} tests passed",
+    "feedback_passed": "Passed ✓",
+    "feedback_failed": "Failed",
+    "feedback_timeout": "Time limit exceeded"
   },
   "result": {
     "title": "Assessment Results",
@@ -120,6 +129,7 @@
       "field_type": "Type",
       "field_statement": "Statement",
       "field_function_name": "Function name",
+      "field_function_params": "Function parameters",
       "field_compare_mode": "Compare mode",
       "field_attempt_mode": "Attempt mode",
       "field_max_attempts": "Max attempts",
@@ -199,11 +209,22 @@
     "results": {
       "title": "Results",
       "col_student": "Student",
+      "col_group": "Group",
       "col_final": "Final",
+      "col_status": "Status",
       "col_flags": "Flags",
       "export_excel": "Export Excel",
       "empty": "No results yet.",
-      "detail": "Detail"
+      "filter_group": "Filter by group",
+      "all_groups": "All groups",
+      "all_statuses": "All statuses",
+      "all_flags": "All flags",
+      "flag_none": "No flags",
+      "detail": "Detail",
+      "flag_retake": "Retake",
+      "flag_terminated": "Terminated",
+      "retake": "Retake",
+      "confirm_retake": "Grant retake to {{name}}? Retake score is capped at 70."
     },
     "session_detail": {
       "title": "Session Detail",

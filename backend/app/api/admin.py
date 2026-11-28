@@ -341,3 +341,50 @@ async def enroll_group(
     db.add(cg)
     await db.commit()
     return {"ok": True}
+
+
+@router.get("/courses/{course_id}/groups", response_model=list[GroupOut])
+async def list_course_groups(
+    course_id: str,
+    staff: StaffUser = Depends(get_current_staff),
+    db: AsyncSession = Depends(get_db),
+) -> list[GroupOut]:
+    course = await db.get(Course, course_id)
+    if course is None:
+        raise HTTPException(status_code=404, detail="Course not found")
+    if staff.role != StaffRole.admin and course.owner_id != staff.id:
+        raise HTTPException(status_code=403, detail="Forbidden")
+
+    result = await db.execute(
+        select(Group).join(CourseGroup, CourseGroup.group_id == Group.id).where(
+            CourseGroup.course_id == course_id
+        )
+    )
+    groups = result.scalars().all()
+    return [GroupOut(id=g.id, code=g.code) for g in groups]
+
+
+@router.delete("/courses/{course_id}/groups/{group_id}", status_code=204)
+async def unenroll_group(
+    course_id: str,
+    group_id: str,
+    staff: StaffUser = Depends(get_current_staff),
+    db: AsyncSession = Depends(get_db),
+) -> None:
+    course = await db.get(Course, course_id)
+    if course is None:
+        raise HTTPException(status_code=404, detail="Course not found")
+    if staff.role != StaffRole.admin and course.owner_id != staff.id:
+        raise HTTPException(status_code=403, detail="Forbidden")
+
+    result = await db.execute(
+        select(CourseGroup).where(
+            CourseGroup.course_id == course_id,
+            CourseGroup.group_id == group_id,
+        )
+    )
+    cg = result.scalar_one_or_none()
+    if cg is None:
+        raise HTTPException(status_code=404, detail="Group not enrolled in course")
+    await db.delete(cg)
+    await db.commit()

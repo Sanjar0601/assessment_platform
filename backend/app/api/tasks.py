@@ -35,6 +35,7 @@ def _task_to_out(task: Task) -> TaskOut:
         title=task.title,
         statement=task.statement,
         function_name=task.function_name,
+        function_params=task.function_params,
         compare_mode=task.compare_mode,
         checks=task.checks,
         attempt_mode=task.attempt_mode,
@@ -115,6 +116,7 @@ async def _create_task_from_dict(
         title=data["title"],
         statement=data["statement"],
         function_name=data.get("function_name"),
+        function_params=data.get("function_params"),
         compare_mode=data.get("compare"),  # JSON format uses "compare" key
         checks=data.get("checks"),
         attempt_mode=attempt_mode,
@@ -182,6 +184,7 @@ async def create_task(
         title=body.title,
         statement=body.statement,
         function_name=body.function_name,
+        function_params=body.function_params,
         compare_mode=body.compare_mode,
         checks=body.checks,
         attempt_mode=body.attempt_mode,

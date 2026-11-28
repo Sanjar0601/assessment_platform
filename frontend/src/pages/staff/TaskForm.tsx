@@ -35,6 +35,7 @@ export default function TaskForm() {
   const [type, setType] = useState<'algorithm' | 'theoretical'>('algorithm')
   const [statement, setStatement] = useState('')
   const [functionName, setFunctionName] = useState('')
+  const [functionParams, setFunctionParams] = useState('')
   const [compareMode, setCompareMode] = useState<'exact' | 'unordered' | 'float'>('exact')
   const [attemptMode, setAttemptMode] = useState<'limited' | 'unlimited'>('limited')
   const [maxAttempts, setMaxAttempts] = useState('5')
@@ -61,6 +62,7 @@ export default function TaskForm() {
       setType(task.type)
       setStatement(task.statement)
       setFunctionName(task.function_name ?? '')
+      setFunctionParams(task.function_params ?? '')
       setCompareMode(task.compare_mode ?? 'exact')
       setAttemptMode(task.attempt_mode)
       setMaxAttempts(String(task.max_attempts ?? 5))
@@ -150,6 +152,7 @@ export default function TaskForm() {
         type,
         statement,
         function_name: type === 'algorithm' ? functionName : null,
+        function_params: type === 'algorithm' ? functionParams || null : null,
         compare_mode: type === 'algorithm' ? compareMode : null,
         attempt_mode: attemptMode,
         max_attempts: attemptMode === 'limited' ? parseInt(maxAttempts) : null,
@@ -201,7 +204,7 @@ export default function TaskForm() {
 
   return (
     <div style={{ fontFamily: 'sans-serif', minHeight: '100vh', background: '#f5f5f5' }}>
-      <StaffNav role={auth.role} />
+      <StaffNav role={auth.role} fullName={auth.full_name} />
       <div style={{ padding: '1.5rem', maxWidth: '800px', margin: '0 auto' }}>
         <h2 style={{ margin: '0 0 1.5rem' }}>
           {isNew ? t('staff.tasks.new') : t('staff.tasks.edit')}
@@ -260,6 +263,14 @@ export default function TaskForm() {
                   value={functionName}
                   onChange={(e) => setFunctionName(e.target.value)}
                   required
+                  style={inputStyle}
+                />
+              </Field>
+              <Field label={t('staff.tasks.field_function_params')}>
+                <input
+                  value={functionParams}
+                  onChange={(e) => setFunctionParams(e.target.value)}
+                  placeholder="e.g. nums, target"
                   style={inputStyle}
                 />
               </Field>

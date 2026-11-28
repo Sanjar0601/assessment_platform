@@ -14,10 +14,20 @@ import {
   submitCode,
   pollJob,
   sendEvents,
+  finishSession,
 } from '../api/student'
 import { startGuard } from '../guard'
 import Overlay from '../components/Overlay'
 import type { SessionOut, SessionTask } from '../types'
+
+function getInitialCode(task: SessionTask): string {
+  if (task.draft_code) return task.draft_code
+  if (task.type === 'algorithm' && task.function_name) {
+    const params = task.function_params || ''
+    return `def ${task.function_name}(${params}):\n    # Write your code here\n    pass\n`
+  }
+  return ''
+}
 
 function formatTime(seconds: number): string {
   if (seconds < 0) seconds = 0
@@ -94,7 +104,7 @@ export default function WorkingScreen() {
       if (s.tasks.length > 0) {
         const first = s.tasks[0]
         setCurrentTaskId(first.id)
-        setCode(first.draft_code || '')
+        setCode(getInitialCode(first))
         await openTask(sessionId!, first.id)
       }
 
@@ -219,7 +229,7 @@ export default function WorkingScreen() {
       saveDraft(sessionId, currentTaskId, codeRef.current).catch(() => undefined)
     }
     setCurrentTaskId(task.id)
-    setCode(task.draft_code || '')
+    setCode(getInitialCode(task))
     setFeedback({ loading: false, text: '', kind: 'none' })
     await openTask(sessionId, task.id)
   }
@@ -240,34 +250,56 @@ export default function WorkingScreen() {
   function formatJobResult(result: Record<string, unknown>, kind: 'run' | 'submit'): string {
     if (result.error) return String(result.error)
 
+    const passed = result.passed as number | undefined
+    const total = result.total as number | undefined
+    const feedback = result.feedback as Record<string, unknown> | undefined
+
     if (kind === 'run') {
-      // Run: visible tests result
-      if (result.passed !== undefined && result.total !== undefined) {
-        return `${result.passed} / ${result.total} visible tests passed`
-      }
-      // Theoretical run result
-      if (result.passed === true) return 'Passed'
-      if (result.passed === false) {
-        const msg = result.message ? String(result.message) : ''
-        const tb = result.traceback ? `\n${result.traceback}` : ''
-        return `Failed: ${msg}${tb}`
+      // Run: visible tests result (algorithm only)
+      if (passed !== undefined && total !== undefined) {
+        if (passed === total) {
+          return t('session.feedback_all_visible_passed', { passed, total })
+        }
+        return t('session.feedback_visible_tests', { passed, total })
       }
     } else {
       // Submit
       if (currentTask?.type === 'algorithm') {
-        if (result.passed !== undefined && result.total !== undefined) {
-          return `${result.passed} of ${result.total} tests passed`
+        if (passed !== undefined && total !== undefined) {
+          if (passed === total) {
+            return t('session.feedback_all_passed', { passed, total })
+          }
+          return t('session.feedback_tests_passed', { passed, total })
         }
       } else {
-        // theoretical
-        if (result.passed === true) return 'Passed'
-        if (result.passed === false) {
-          const msg = result.message ? String(result.message) : ''
-          return `Failed: ${msg}`
+        // Theoretical submit
+        if (feedback) {
+          const status = feedback.status as string | undefined
+          const error = feedback.error as string | undefined
+          if (status === 'pass') {
+            return t('session.feedback_passed')
+          }
+          if (status === 'timeout') {
+            return t('session.feedback_timeout')
+          }
+          if (error) {
+            return t('session.feedback_failed') + ': ' + error
+          }
+          return t('session.feedback_failed')
+        }
+        // Fallback: use top-level passed/total
+        if (passed !== undefined && total !== undefined) {
+          if (passed >= total) {
+            return t('session.feedback_passed')
+          }
+          return t('session.feedback_failed')
         }
       }
     }
-    return JSON.stringify(result)
+    // Final fallback — should not happen
+    return passed !== undefined && total !== undefined
+      ? `${passed} / ${total}`
+      : t('session.feedback_failed')
   }
 
   async function handleRun() {
@@ -329,6 +361,19 @@ export default function WorkingScreen() {
       // If session is terminated, redirect
       if (s.status === 'terminated') {
         navigate(`/sessions/${sessionId}/result`)
+        return
+      }
+      // Auto-finish if all tasks are locked (fully passed) or have no attempts left
+      const allDone = s.tasks.every(
+        (task) => task.locked || (task.attempts_left !== null && task.attempts_left <= 0),
+      )
+      if (allDone && s.tasks.length > 0) {
+        try {
+          await finishSession(sessionId)
+          navigate(`/sessions/${sessionId}/result`)
+        } catch {
+          // silent — session might already be finished
+        }
       }
     } catch (err: unknown) {
       setFeedback({
@@ -609,6 +654,16 @@ export default function WorkingScreen() {
                     extensions={[
                       python(),
                       EditorView.lineWrapping,
+                      EditorView.domEventHandlers({
+                        paste(event) {
+                          event.preventDefault()
+                          return true
+                        },
+                        drop(event) {
+                          event.preventDefault()
+                          return true
+                        },
+                      }),
                     ]}
                     theme={oneDark}
                     onChange={(val, viewUpdate: ViewUpdate) => {

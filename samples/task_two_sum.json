@@ -3,6 +3,7 @@
   "title": "Two Sum",
   "statement": "Given a list of integers and a target, return the indices of the two numbers that add up to the target.",
   "function_name": "two_sum",
+  "function_params": "nums, target",
   "compare": "unordered",
   "attempts": {"mode": "limited", "max": 5},
   "test_time_limit_s": 2,

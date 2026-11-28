@@ -14,7 +14,7 @@ export default function StaffGuard({ children, adminOnly }: Props) {
   }
 
   if (!auth) {
-    return <Navigate to="/staff/login" replace />
+    return <Navigate to="/login" replace />
   }
 
   if (adminOnly && auth.role !== 'admin') {

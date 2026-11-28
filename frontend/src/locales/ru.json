@@ -14,7 +14,9 @@
     "submit": "Войти",
     "staff_login": "Вход для сотрудников",
     "select_group_first": "Сначала выберите группу",
-    "logging_in": "Выполняется вход..."
+    "logging_in": "Выполняется вход...",
+    "tab_student": "Студент",
+    "tab_admin": "Админ"
   },
   "assessment": {
     "available": "Доступные задания",
@@ -51,7 +53,14 @@
     "autosaved": "Сохранено",
     "task_list": "Задачи",
     "finish": "Завершить",
-    "finish_confirm": "Вы уверены, что хотите завершить задание?"
+    "finish_confirm": "Вы уверены, что хотите завершить задание?",
+    "feedback_all_visible_passed": "Все {{passed}} из {{total}} видимых тестов пройдены ✓",
+    "feedback_visible_tests": "{{passed}} из {{total}} видимых тестов пройдено",
+    "feedback_all_passed": "Все {{passed}} из {{total}} тестов пройдены ✓",
+    "feedback_tests_passed": "{{passed}} из {{total}} тестов пройдено",
+    "feedback_passed": "Пройдено ✓",
+    "feedback_failed": "Не пройдено",
+    "feedback_timeout": "Превышен лимит времени"
   },
   "result": {
     "title": "Результаты задания",
@@ -120,6 +129,7 @@
       "field_type": "Тип",
       "field_statement": "Условие",
       "field_function_name": "Название функции",
+      "field_function_params": "Параметры функции",
       "field_compare_mode": "Режим сравнения",
       "field_attempt_mode": "Режим попыток",
       "field_max_attempts": "Макс. попыток",
@@ -199,11 +209,22 @@
     "results": {
       "title": "Результаты",
       "col_student": "Студент",
+      "col_group": "Группа",
       "col_final": "Итог",
+      "col_status": "Статус",
       "col_flags": "Флаги",
       "export_excel": "Экспорт Excel",
       "empty": "Результатов пока нет.",
-      "detail": "Детали"
+      "filter_group": "Фильтр по группе",
+      "all_groups": "Все группы",
+      "all_statuses": "Все статусы",
+      "all_flags": "Все флаги",
+      "flag_none": "Без флагов",
+      "detail": "Детали",
+      "flag_retake": "Пересдача",
+      "flag_terminated": "Прекращено",
+      "retake": "Пересдача",
+      "confirm_retake": "Разрешить пересдачу для {{name}}? Балл ограничен 70."
     },
     "session_detail": {
       "title": "Детали сессии",
