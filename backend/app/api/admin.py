@@ -103,8 +103,17 @@ async def import_groups_csv(
     """
     CSV import: columns full_name,group.
     Creates groups and students; idempotent.
+    Accepts both raw CSV body and multipart/form-data file upload.
     """
-    body = await request.body()
+    content_type = request.headers.get("content-type", "")
+    if "multipart" in content_type:
+        form = await request.form()
+        upload = form.get("file")
+        if upload is None:
+            raise HTTPException(status_code=400, detail="No file uploaded")
+        body = await upload.read()
+    else:
+        body = await request.body()
     text = body.decode("utf-8-sig")  # strip BOM if present
     reader = csv.DictReader(io.StringIO(text))
 

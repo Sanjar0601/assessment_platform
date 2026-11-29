@@ -448,12 +448,11 @@ export async function createGroup(code: string): Promise<GroupOut> {
 }
 
 export async function importStudentsCsv(file: File): Promise<{ imported: number; errors: string[] }> {
-  const formData = new FormData()
-  formData.append('file', file)
-  const res = await client.post<{ imported: number; errors: string[] }>(
+  const text = await file.text()
+  const res = await client.post<{ groups_created: number; students_created: number; students_updated: number }>(
     '/admin/groups/import',
-    formData,
-    { headers: { 'Content-Type': 'multipart/form-data' } },
+    text,
+    { headers: { 'Content-Type': 'text/csv' } },
   )
-  return res.data
+  return { imported: res.data.students_created, errors: [] }
 }
