@@ -16,6 +16,7 @@ import ViolationLog from './pages/staff/ViolationLog'
 import StaffAdmin from './pages/staff/admin/StaffAdmin'
 import GroupsAdmin from './pages/staff/admin/GroupsAdmin'
 import CoursesAdmin from './pages/staff/admin/CoursesAdmin'
+import Announcements from './pages/Announcements'
 import StaffGuard from './guard/StaffGuard'
 
 export default function App() {
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="/assessments/:id/pre-start" element={<PreStart />} />
         <Route path="/sessions/:id" element={<WorkingScreen />} />
         <Route path="/sessions/:id/result" element={<ResultScreen />} />
+        <Route path="/announcements" element={<Announcements />} />
 
         {/* Staff routes */}
         <Route path="/staff/login" element={<Navigate to="/login" replace />} />

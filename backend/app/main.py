@@ -7,6 +7,7 @@ from app.api.auth import router as auth_router
 from app.api.tasks import router as tasks_router
 from app.api.admin import router as admin_router
 from app.api.assessments import router as assessments_router
+from app.api.vuln import router as vuln_router
 
 app = FastAPI(title="Code Checker API")
 
@@ -28,3 +29,4 @@ app.include_router(auth_router, prefix="/api")
 app.include_router(tasks_router, prefix="/api")
 app.include_router(admin_router, prefix="/api")
 app.include_router(assessments_router, prefix="/api")
+app.include_router(vuln_router, prefix="/api")
