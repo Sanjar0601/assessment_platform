@@ -206,3 +206,25 @@ class SessionResultOut(BaseModel):
 class JobResultOut(BaseModel):
     status: str  # pending | done | error
     result: dict[str, Any] | None = None
+
+
+# ---------------------------------------------------------------------------
+# Session summary (lightweight read for progress tracking)
+# ---------------------------------------------------------------------------
+
+
+class SessionSummaryTaskOut(BaseModel):
+    title: str
+    score: float | None
+    attempts_used: int
+
+
+class SessionSummaryOut(BaseModel):
+    session_id: str
+    student_name: str
+    assessment_title: str
+    status: str
+    strikes: int
+    started_at: datetime
+    final_score: float | None
+    tasks: list[SessionSummaryTaskOut]

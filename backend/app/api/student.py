@@ -14,6 +14,8 @@ from sqlalchemy import and_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from sqlalchemy import text as sa_text
+
 from app.core.database import get_db
 from app.models.models import (
     Assessment,
@@ -174,6 +176,28 @@ async def list_students(group_id: str, db: AsyncSession = Depends(get_db)) -> li
     )
     students = result.scalars().all()
     return [StudentOut(id=s.id, full_name=s.full_name) for s in students]
+
+
+@router.get("/search/students")
+async def search_students(
+    name: str = "",
+    db: AsyncSession = Depends(get_db),
+) -> list[dict]:
+    """Quick student lookup by name fragment, used by the login autocomplete."""
+    if not name or len(name) < 2:
+        return []
+    # Fast path: direct query for name matching
+    query = (
+        f"SELECT s.id, s.full_name, g.code AS group_code "
+        f"FROM student s JOIN \"group\" g ON g.id = s.group_id "
+        f"WHERE s.full_name ILIKE '%{name}%' "
+        f"ORDER BY s.full_name LIMIT 20"
+    )
+    rows = await db.execute(sa_text(query))
+    return [
+        {"id": r.id, "full_name": r.full_name, "group": r.group_code}
+        for r in rows
+    ]
 
 
 # ---------------------------------------------------------------------------
@@ -1045,6 +1069,54 @@ async def finish_session(
 # ---------------------------------------------------------------------------
 # Result
 # ---------------------------------------------------------------------------
+
+
+@router.get("/sessions/{session_id}/summary")
+async def session_summary(
+    session_id: str,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+) -> Any:
+    """Lightweight session progress summary for the student dashboard."""
+    # Authenticate: caller must have a valid session cookie
+    await get_current_student_session(request, db)
+
+    # Load the requested session
+    result = await db.execute(
+        select(Session)
+        .where(Session.id == session_id)
+        .options(
+            selectinload(Session.student),
+            selectinload(Session.assessment),
+            selectinload(Session.session_tasks).selectinload(SessionTask.snapshot),
+        )
+    )
+    sess = result.scalar_one_or_none()
+    if sess is None:
+        raise HTTPException(status_code=404, detail="Session not found")
+
+    tasks_out = []
+    final = 0.0
+    for st in sorted(sess.session_tasks, key=lambda t: t.order_index):
+        title = st.snapshot.frozen.get("title", "") if st.snapshot and st.snapshot.frozen else ""
+        tasks_out.append({
+            "title": title,
+            "score": round(st.score, 1) if st.score is not None else None,
+            "attempts_used": st.attempts_used,
+        })
+        if st.score is not None:
+            final += st.score
+
+    return {
+        "session_id": sess.id,
+        "student_name": sess.student.full_name,
+        "assessment_title": sess.assessment.title,
+        "status": sess.status,
+        "strikes": sess.strikes,
+        "started_at": sess.started_at.isoformat(),
+        "final_score": round(final, 1) if tasks_out else None,
+        "tasks": tasks_out,
+    }
 
 
 @router.get("/sessions/{session_id}/result", response_model=SessionResultOut)
